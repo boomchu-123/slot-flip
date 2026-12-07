@@ -13,7 +13,8 @@ with no MinUI.
 on `feat/miyoomini-software`. Everything below is, or is to be, measured on hardware
 driven over adb, not inferred from a build.
 
-**Last updated:** 2026-11-11.
+**Last updated:** 2026-12-07. Development is paused; `exp-v0.6.0` is the latest
+pre-release and carries everything below marked done.
 
 **Status: GBA, GBC, SNES and the new release-critical controls pass; the device as a
 whole is not yet releasable as 1.0.** These three systems hold full speed in sustained
@@ -165,7 +166,10 @@ nothing below them can be judged, or even debugged away from the bench, without 
    every steady window with rewind recording on, flat audio counters, and smooth play.
 6. **PlayStation speed.** 48 to 52 of 59.9. The next real step is rendering on a
    second thread so the emulator and the picture pass stop sharing a core. The
-   largest piece of work left, and not promised.
+   largest piece of work left, and not promised. Tekken 3 fights ran at 97-103
+   frames per two seconds (about 50 fps) with title screens at full speed. The
+   core's own `pcsx_rearmed_gpu_thread_rendering` was tried on 2026-12-07 and made
+   fights slower (86-92, about 45 fps), so it was reverted.
 7. **Game Boy Color.** Done on mGBA by item 4; the Gambatte fallback is not needed.
 8. **Check on the console what has not been checked:**
    - in-game battery saves across a restart, and PicoDrive save RAM
